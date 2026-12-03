@@ -2,7 +2,7 @@ import { getFontEmbedCSS, toBlob } from "html-to-image";
 import { zipSync } from "fflate";
 import { sizes, type Format } from "./model";
 
-function save(blob: Blob, name: string) {
+export function save(blob: Blob, name: string) {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
@@ -23,9 +23,7 @@ export async function exportCards(
   const selected = all ? nodes : [nodes[current]];
   if (!selected.length || selected.some((el) => !el))
     throw new Error("Missing print layout");
-  const fontEmbedCSS = await getFontEmbedCSS(selected[0], {
-    preferredFontFormat: "woff2",
-  });
+  const fontEmbedCSS = await getFontEmbedCSS(selected[0]);
   const files: Record<string, Uint8Array> = {};
   for (const [i, el] of selected.entries()) {
     await Promise.all(

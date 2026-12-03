@@ -7,6 +7,7 @@ type Props = Pick<Draft, "template" | "font" | "format" | "palette"> & {
   card: Card;
   index: number;
   count: number;
+  artworkURL?: string;
 };
 export const number = (value: number) => String(value).padStart(2, "0");
 export const printNames = {
@@ -17,11 +18,14 @@ export const printNames = {
   memo: "STUDY NOTES",
 };
 
-export function Artwork({ template }: Pick<Props, "template">) {
+export function Artwork({
+  template,
+  artworkURL = "/field-notes.webp",
+}: Pick<Props, "template" | "artworkURL">) {
   return (
     <div className={"artwork art-" + template} aria-hidden="true">
       {template === "atlas" ? (
-        <img src="/field-notes.webp" alt="" draggable={false} />
+        <img src={artworkURL} alt="" draggable={false} />
       ) : template === "orbit" ? (
         <>
           <i />
@@ -62,6 +66,7 @@ export function PrintCard({
   format,
   index,
   count,
+  artworkURL,
 }: Props) {
   const copy = useRef<HTMLDivElement>(null);
   const width = format === "wide" ? 480 : 360;
@@ -109,7 +114,7 @@ export function PrintCard({
         <h2>{card.title}</h2>
         <p>{card.body}</p>
       </div>
-      <Artwork template={template} />
+      <Artwork template={template} artworkURL={artworkURL} />
       <div className="print-foot">
         <span>
           <Layers3 size={13} /> CardAgent

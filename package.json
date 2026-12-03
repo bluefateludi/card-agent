@@ -11,7 +11,9 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test": "playwright test"
+    "test": "playwright test",
+    "build:skill": "node standalone/build.mjs",
+    "card": "node skills/cardagent/scripts/render.mjs"
   },
   "dependencies": {
     "@ai-sdk/openai-compatible": "^3.0.98",
@@ -35,6 +37,7 @@
     "@types/node": "^24.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "esbuild": "^0.28.2",
     "tailwindcss": "^4.1.0",
     "typescript": "~5.9.3"
   }

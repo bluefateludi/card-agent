@@ -1,0 +1,175 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f6f7f2;
+  color: #203c2d;
+  font:
+    15px/1.5 "DM Sans Variable",
+    "Microsoft YaHei",
+    sans-serif;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+button,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button,
+select,
+textarea {
+  border: 1px solid #cad5c9;
+  border-radius: 6px;
+  background: #fff;
+  padding: 7px 11px;
+}
+button,
+select {
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+button:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid #527c60;
+  outline-offset: 2px;
+}
+header {
+  padding: 14px max(5vw, 20px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #d8dfd4;
+  background: #fff;
+}
+header b {
+  font-size: 23px;
+  letter-spacing: -1px;
+}
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 24px;
+  max-width: 1080px;
+  margin: 32px auto;
+  padding: 0 20px;
+  align-items: start;
+}
+.canvas-area,
+.editor {
+  border: 1px solid #d8dfd4;
+  border-radius: 12px;
+}
+.canvas-area {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 22px;
+  padding: 28px 15px;
+  background-color: #e9ede4;
+  background-image: radial-gradient(#b7c3b6 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+.preview-card {
+  width: min(100%, 360px);
+  position: relative;
+  box-shadow: 0 8px 24px #25452625;
+}
+.preview-wide {
+  width: min(100%, 480px);
+}
+.preview-card > div {
+  position: absolute;
+  inset: 0;
+}
+.editor {
+  background: white;
+  padding: 22px;
+}
+.editor h1 {
+  font-size: 23px;
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+.editor fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  display: grid;
+  gap: 10px;
+}
+.editor label {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  font-weight: 600;
+  font-size: 13px;
+}
+.editor textarea,
+.editor select {
+  width: 100%;
+  font-weight: 400;
+  font-size: 14px;
+}
+.editor textarea {
+  resize: vertical;
+}
+.options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.actions,
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.actions {
+  margin-top: 9px;
+}
+.primary {
+  background: #264f3d;
+  border-color: #264f3d;
+  color: white;
+}
+nav span {
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+}
+.editor p {
+  margin-top: 13px;
+  font-size: 13px;
+  color: #526457;
+}
+.print img {
+  display: block;
+}
+.print svg {
+  flex: none;
+}
+@media (max-width: 720px) {
+  main {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin: 16px auto;
+    padding: 0 12px;
+  }
+  .canvas-area {
+    padding: 18px 14px;
+  }
+  .preview-portrait {
+    width: min(100%, 280px);
+  }
+}

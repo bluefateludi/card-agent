@@ -42,45 +42,10 @@ import {
   type Draft,
   type Locale,
 } from "@/lib/model";
+import { names } from "@/lib/style-names";
 import { swatchInk } from "@/lib/utils";
 
 const KEY = "cardagent.studio.v1";
-const names = {
-  zh: {
-    atlas: "山野手记",
-    orbit: "星轨",
-    column: "报刊",
-    index: "构成",
-    memo: "摘记",
-    forest: "松绿",
-    ocean: "海蓝",
-    clay: "陶土",
-    plum: "梅紫",
-    serif: "衬线",
-    sans: "无衬线",
-    mono: "等宽",
-    portrait: "小红书 · 竖版",
-    square: "公众号 · 方形",
-    wide: "X · 横版",
-  },
-  en: {
-    atlas: "Field Notes",
-    orbit: "Orbit",
-    column: "Gazette",
-    index: "Bauhaus",
-    memo: "Notebook",
-    forest: "Forest",
-    ocean: "Ocean",
-    clay: "Clay",
-    plum: "Plum",
-    serif: "Serif",
-    sans: "Sans",
-    mono: "Mono",
-    portrait: "RedNote · Portrait",
-    square: "WeChat · Square",
-    wide: "X · Landscape",
-  },
-};
 export function Studio() {
   const [d, setD] = useState<Draft>(() => initialDraft());
   const [ready, setReady] = useState(false),
@@ -207,6 +172,33 @@ export function Studio() {
       clearTimeout(timeout);
       controller.current = null;
       setGenerating(false);
+    }
+  }
+  async function downloadHTML() {
+    setExporting(true);
+    setNotice("");
+    try {
+      const { withDeck } = await import("@/lib/document");
+      const { save } = await import("@/lib/export");
+      const response = await fetch("/cardagent.html");
+      if (!response.ok) throw new Error("HTML template unavailable");
+      const html = withDeck(await response.text(), d);
+      save(
+        new Blob([html], { type: "text/html;charset=utf-8" }),
+        "cardagent.html",
+      );
+      setNotice(
+        t(
+          "已下载可离线编辑的 HTML。",
+          "Downloaded an editable offline HTML file.",
+        ),
+      );
+    } catch {
+      setNotice(
+        t("HTML 导出失败，请重试。", "HTML export failed. Please retry."),
+      );
+    } finally {
+      setExporting(false);
     }
   }
   async function download(all: boolean) {
@@ -594,6 +586,14 @@ export function Studio() {
                 </Button>
               </div>
               <div className="export-actions">
+                <Button
+                  size="sm"
+                  variant="outline"
+                  disabled={busy || !validCards}
+                  onClick={downloadHTML}
+                >
+                  {t("保存 HTML", "Save HTML")}
+                </Button>
                 <Button
                   size="sm"
                   variant="outline"

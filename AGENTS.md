@@ -1,0 +1,1 @@
+For requests to turn a conversation, notes, or an article into editable knowledge cards, follow [the CardAgent skill](skills/cardagent/SKILL.md). Deliver the generated standalone HTML file to the user.
