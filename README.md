@@ -63,13 +63,7 @@ npm test
 
 Playwright 会启动本地生产服务。已安装桌面 Chrome 时，可将环境变量 `PLAYWRIGHT_CHANNEL` 设为 `chrome` 使用该浏览器。测试覆盖 Markdown 导入、双语切换、编辑与草稿恢复、自定义模型请求、错误响应、三种导出分辨率、整组 PNG 文件，以及五种模板的移动端长文本排版。模型响应使用测试夹具，无需真实 API Key。
 
-## 参考项目与许可证
-
-| 项目与核对版本 | 调研内容与使用方式 |
-| --- | --- |
-| [answer-me-with-html · 4b65906](https://github.com/QingYunA/answer-me-with-html/tree/4b65906f31335fd6d55c8811681cd9bd5d53e857) · MIT | 阅读内容草稿到页面的工作流、主题编辑模型和颜色处理函数。配色勾选标记复用了亮度计算。 |
-| [ppt-master · 36da878](https://github.com/hugohe3/ppt-master/tree/36da87803977e55bb6ea5de6ec1deab18f4656c2) · MIT | 阅读模板安装脚本与阶段化设计方案。借鉴将版式、配色与内容分开描述的做法。 |
-| [dashi-ppt-skill · d2b7538](https://github.com/chuspeeism/dashi-ppt-skill/tree/d2b75389ca056a3a8fb5b997b79a098acce0c189) · AGPL-3.0 | 阅读生成流程与主题元数据，参考浏览器编辑体验。项目源码、模板及素材均未引入。 |
+## 许可证
 
 CardAgent 原创代码和插画采用 [MIT License](LICENSE)。第三方代码、字体和图标的归属及授权条款见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
